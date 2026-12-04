@@ -29,6 +29,14 @@
   }
   var current = find(get());
   if (current && !ready(current)) current = null;
+  // No usable hall: only the chooser is shown (the page's head hides everything else while
+  // html has the class hall-needed; this also covers a saved hall that is no longer set up).
+  if (!current && !/\bhall-needed\b/.test(document.documentElement.className)) {
+    document.documentElement.className += ' hall-needed';
+    var hide = document.createElement('style');
+    hide.textContent = 'html.hall-needed body > *:not(#hall-picker){display:none !important}';
+    document.head.appendChild(hide);
+  }
 
   window.HallDesk = {
     halls: halls,
@@ -84,7 +92,8 @@
         'background:' + app.c1 + ';cursor:pointer}' +
       '#hall-picker .go:disabled{opacity:.45;cursor:default}' +
       '#hall-picker .x{display:block;margin:12px auto 0;background:none;border:0;color:' + app.c1 + ';font:inherit;font-weight:600;cursor:pointer;padding:6px 12px}' +
-      '#hall-picker .note{max-width:440px;margin:0 auto;padding:0 24px 24px;text-align:center;font-size:12.5px;color:var(--muted,#5d6776)}' +
+      '#hall-picker .note{max-width:440px;margin:0 auto;padding:0 24px 24px;text-align:center;font-size:12.5px;color:var(--muted,#5d6776);' +
+        'border:0;background:none;box-shadow:none}' +
       '@media (prefers-color-scheme: dark){#hall-picker .card{box-shadow:0 12px 32px rgba(0,0,0,.5)}}' +
       '</style>' +
       '<div class="top"></div>' +

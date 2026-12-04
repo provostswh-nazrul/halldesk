@@ -22,6 +22,12 @@
   .btn { display: block; text-align: center; background: var(--brand); color: #fff; text-decoration: none; font-weight: 600;
          padding: 12px; border-radius: 10px; margin: 8px 0 4px; }
   .muted { color: var(--muted); font-size: 13px; }
+  .sel { position: relative; margin: 10px 0 4px; }
+  .sel select { width: 100%; -webkit-appearance: none; appearance: none; font: 600 16px -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+                color: inherit; background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 40px 12px 12px; }
+  .sel:after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+               border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: rotate(45deg); pointer-events: none; }
+  .btn[aria-disabled="true"] { opacity: .45; }
 </style>
 </head>
 <body>
@@ -31,19 +37,45 @@
 </header>
 <main>
   <div class="card">
-    <h2>Sign in</h2>
-    <p class="muted">Provost, Assistant Provosts, Supervisors and UDA: choose your hall, then sign in with your user name and the 6-digit code from your Provost.</p>
-    <a class="btn" href="../officedesk.html">Open OfficeDesk</a>
+    <h2>Choose your hall</h2>
+    <p class="muted">Provost, Assistant Provosts, Supervisors and UDA. Next comes the sign-in for your hall.</p>
+    <div class="sel"><select id="hall" aria-label="Your hall"><option value="" disabled selected>Choose your hall…</option></select></div>
+    <a class="btn" id="go" href="../officedesk.html" aria-disabled="true">Continue to sign in</a>
   </div>
   <div class="card">
     <h2>Put it on your phone</h2>
     <ol>
-      <li><b>Android:</b> ask your Provost for the <b>OfficeDesk</b> app file, or open OfficeDesk in Chrome → ⋮ → <b>Add to Home screen</b>.</li>
+      <li><b>Android:</b> ask your Provost for the <b>OfficeDesk-BUET</b> app file, or open OfficeDesk in Chrome → ⋮ → <b>Add to Home screen</b>.</li>
       <li><b>iPhone:</b> open OfficeDesk in <b>Safari</b> → <b>Share</b> → <b>Add to Home Screen</b>.</li>
     </ol>
   </div>
   <p class="muted">This page is for hall office staff only. Please do not share its link with residents.
     <a href="../privacy.html">Privacy policy</a></p>
 </main>
+<script src="../config.js"></script>
+<script>
+  // The hall list from config.js; only halls with a server can be chosen. "Continue to sign in" opens
+  // OfficeDesk for that hall (officedesk.html?hall=CODE), which remembers it and shows the sign-in.
+  (function () {
+    var sel = document.getElementById('hall'), go = document.getElementById('go');
+    var saved = ''; try { saved = localStorage.getItem('halldesk_hall') || ''; } catch (e) {}
+    function ready(h) { return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(h.api || ''); }
+    (window.HALLDESK_HALLS || []).forEach(function (h) {
+      var o = document.createElement('option');
+      o.value = h.code; o.textContent = h.name + (ready(h) ? '' : ' (not set up yet)');
+      o.disabled = !ready(h);
+      if (ready(h) && h.code === saved) { o.selected = true; }
+      sel.appendChild(o);
+    });
+    function update() {
+      var ok = !!sel.value;
+      go.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      go.href = '../officedesk.html' + (ok ? '?hall=' + encodeURIComponent(sel.value) : '');
+    }
+    sel.addEventListener('change', update);
+    go.addEventListener('click', function (e) { if (!sel.value) { e.preventDefault(); sel.focus(); } });
+    update();
+  })();
+</script>
 </body>
 </html>

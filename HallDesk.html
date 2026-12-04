@@ -14,6 +14,11 @@
 <meta name="apple-mobile-web-app-title" content="HallDesk-BUET">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>HallDesk</title>
+<script>
+  /* No hall chosen yet on this phone: show only the hall chooser (hall.js), not the page underneath. */
+  try { if (!localStorage.getItem('halldesk_hall') && !/[?&]hall=/.test(location.search)) document.documentElement.className += ' hall-needed'; } catch (e) {}
+</script>
+<style>html.hall-needed body > *:not(#hall-picker) { display: none !important; }</style>
 <style>
   :root {
     --bg: #f4f6f8; --card: #ffffff; --text: #1d2330; --muted: #5d6776; --line: #dfe3e8;

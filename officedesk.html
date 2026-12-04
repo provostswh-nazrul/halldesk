@@ -13,6 +13,11 @@
 <meta name="apple-mobile-web-app-title" content="OfficeDesk-BUET">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>OfficeDesk - Hall Office System</title>
+<script>
+  /* No hall chosen yet on this phone: show only the hall chooser (hall.js), not the sign-in underneath. */
+  try { if (!localStorage.getItem('halldesk_hall') && !/[?&]hall=/.test(location.search)) document.documentElement.className += ' hall-needed'; } catch (e) {}
+</script>
+<style>html.hall-needed body > *:not(#hall-picker) { display: none !important; }</style>
 <!-- OfficeDesk: one page for the Provost, Assistant Provosts, UDA and Supervisors.
      Everyone signs in with their own code (Apps Script Script Properties, see OfficeDesk.gs). -->
 <style>
@@ -1293,7 +1298,7 @@
     $('sub').textContent = 'Sign in';
     $('list').innerHTML =
       '<form class="card keycard" id="codeform">' +
-      '<p>' + esc(message || 'Enter your user name (or the email in your profile) and your 6-digit code. They are remembered on this phone.') + '</p>' +
+      '<p>' + esc(message || 'Enter your user name (or the email in your profile) and your own 6-digit code from the Provost. They are remembered on this phone.') + '</p>' +
       '<label for="userin">User name or email</label>' +
       '<input class="who" id="userin" name="swh-desk-user" autocomplete="off" data-lpignore="true" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" ' +
         'value="' + esc(ls('swhDeskUser')) + '" placeholder="e.g. supervisor">' +
