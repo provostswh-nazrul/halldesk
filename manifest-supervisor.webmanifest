@@ -1,7 +1,7 @@
 {
   "id": "./officedesk.html",
-  "name": "OfficeDesk",
-  "short_name": "OfficeDesk",
+  "name": "OfficeDesk-BUET",
+  "short_name": "OfficeDesk-BUET",
   "description": "OfficeDesk - Hall Office System. BUET hall Provost, Assistant Provosts, UDA and supervisors: requisitions, assignments and tasks.",
   "start_url": "./officedesk.html",
   "scope": "./officedesk",

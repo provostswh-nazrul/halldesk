@@ -1,7 +1,7 @@
 {
   "id": "./HallDesk.html",
-  "name": "HallDesk",
-  "short_name": "HallDesk",
+  "name": "HallDesk-BUET",
+  "short_name": "HallDesk-BUET",
   "description": "HallDesk: Campus Hall Maintenance & Support System. Report problems in your BUET hall and follow their progress.",
   "start_url": "./HallDesk.html",
   "scope": "./HallDesk",
