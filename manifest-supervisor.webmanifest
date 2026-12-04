@@ -1,0 +1,17 @@
+{
+  "id": "./officedesk.html",
+  "name": "OfficeDesk",
+  "short_name": "OfficeDesk",
+  "description": "OfficeDesk - Hall Office System. BUET hall Provost, Assistant Provosts, UDA and supervisors: requisitions, assignments and tasks.",
+  "start_url": "./officedesk.html",
+  "scope": "./officedesk",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f8",
+  "theme_color": "#137f78",
+  "icons": [
+    { "src": "icons/supervisor-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/supervisor-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/supervisor-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
