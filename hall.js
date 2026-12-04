@@ -51,42 +51,78 @@
     for (var j = 0; j < links.length; j++) links[j].onclick = function (e) { e.preventDefault(); showPicker(true); };
   }
 
+  // The hall chooser: a card with the app's icon and a drop-down of the halls.
   function showPicker(canClose) {
     var old = document.getElementById('hall-picker');
     if (old) old.parentNode.removeChild(old);
+    var office = /officedesk/i.test(location.pathname) || /^OfficeDesk/.test(document.title);
+    var app = office ? { name: 'OfficeDesk', sub: 'Hall Office System', icon: 'icons/supervisor-192.png', c1: '#0b4f7a', c2: '#14608f' }
+                     : { name: 'HallDesk', sub: 'Hall Requisition System', icon: 'icons/icon-192.png', c1: '#137f78', c2: '#1a9d94' };
     var box = document.createElement('div');
     box.id = 'hall-picker';
     box.innerHTML =
-      '<style>#hall-picker{position:fixed;inset:0;z-index:100;background:var(--bg,#f4f6f8);overflow:auto;' +
-      'padding:max(24px,calc(env(safe-area-inset-top) + 16px)) 16px 24px;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text,#1d2330)}' +
-      '#hall-picker .in{max-width:520px;margin:0 auto}#hall-picker h2{margin:0 0 4px;font-size:20px}' +
-      '#hall-picker p{margin:0 0 14px;color:var(--muted,#5d6776);font-size:14px}' +
-      '#hall-picker button.h{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin:0 0 8px;' +
-      'padding:13px 14px;border:1px solid var(--line,#e1e5ea);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;font-weight:600;cursor:pointer}' +
-      '#hall-picker button.h.on{border-color:var(--brand,#137f78);box-shadow:0 0 0 2px var(--brand,#137f78) inset}' +
-      '#hall-picker button.h:disabled{opacity:.55;cursor:default;font-weight:400}#hall-picker small{font-weight:400;color:var(--muted,#5d6776)}' +
-      '#hall-picker .x{background:none;border:0;color:var(--brand,#137f78);font:inherit;font-weight:600;padding:8px 0;cursor:pointer}</style>' +
-      '<div class="in"><h2>Choose your hall</h2><p>Bangladesh University of Engineering and Technology (BUET), Dhaka 1000. ' +
-      'You can change it later.</p>' +
-      halls.map(function (h) {
-        var ok = ready(h);
-        return '<button class="h' + (current && current.code === h.code ? ' on' : '') + '" type="button" data-code="' + esc(h.code) + '"' +
-          (ok ? '' : ' disabled') + '><span>' + esc(h.name) + '</span>' + (ok ? '' : '<small>not set up yet</small>') + '</button>';
-      }).join('') +
-      (canClose && current ? '<button class="x" type="button" id="hall-picker-close">Cancel</button>' : '') + '</div>';
+      '<style>' +
+      '#hall-picker{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg,#f4f6f8);' +
+        'font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text,#1d2330);-webkit-font-smoothing:antialiased}' +
+      '#hall-picker .top{background:linear-gradient(160deg,' + app.c1 + ',' + app.c2 + ');height:max(240px,36vh);' +
+        'padding-top:env(safe-area-inset-top)}' +
+      '#hall-picker .card{position:relative;max-width:440px;margin:-130px auto 20px;width:calc(100% - 32px);background:var(--card,#fff);' +
+        'border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:28px 22px 22px;text-align:center}' +
+      '#hall-picker .icon{width:76px;height:76px;border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block;margin:-66px auto 12px}' +
+      '#hall-picker h2{margin:0;font-size:22px;font-weight:700;letter-spacing:.2px}' +
+      '#hall-picker .sub{margin:2px 0 20px;color:var(--muted,#5d6776);font-size:14px}' +
+      '#hall-picker label{display:block;text-align:left;font-size:13px;font-weight:600;color:var(--muted,#5d6776);margin:0 0 6px;text-transform:uppercase;letter-spacing:.5px}' +
+      '#hall-picker .sel{position:relative}' +
+      '#hall-picker select,#hall-picker button{font-family:-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}' +
+      '#hall-picker select{width:100%;-webkit-appearance:none;appearance:none;font-size:16px;font-weight:600;color:inherit;' +
+        'background:var(--bg,#f4f6f8);border:1.5px solid var(--line,#e1e5ea);border-radius:12px;padding:14px 44px 14px 14px;cursor:pointer;outline:none}' +
+      '#hall-picker select:focus{border-color:' + app.c1 + ';box-shadow:0 0 0 3px ' + app.c1 + '33}' +
+      '#hall-picker .sel:after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;margin-top:-7px;' +
+        'border-right:2.5px solid var(--muted,#5d6776);border-bottom:2.5px solid var(--muted,#5d6776);transform:rotate(45deg);pointer-events:none}' +
+      '#hall-picker .addr{min-height:22px;margin:10px 0 18px;font-size:14px;color:var(--muted,#5d6776)}' +
+      '#hall-picker .go{width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;color:#fff;' +
+        'background:' + app.c1 + ';cursor:pointer}' +
+      '#hall-picker .go:disabled{opacity:.45;cursor:default}' +
+      '#hall-picker .x{display:block;margin:12px auto 0;background:none;border:0;color:' + app.c1 + ';font:inherit;font-weight:600;cursor:pointer;padding:6px 12px}' +
+      '#hall-picker .note{max-width:440px;margin:0 auto;padding:0 24px 24px;text-align:center;font-size:12.5px;color:var(--muted,#5d6776)}' +
+      '@media (prefers-color-scheme: dark){#hall-picker .card{box-shadow:0 12px 32px rgba(0,0,0,.5)}}' +
+      '</style>' +
+      '<div class="top"></div>' +
+      '<div class="card">' +
+        '<img class="icon" src="' + app.icon + '" alt="">' +
+        '<h2>' + app.name + '</h2><div class="sub">' + app.sub + '</div>' +
+        '<label for="hall-select">Your hall</label>' +
+        '<div class="sel"><select id="hall-select">' +
+          '<option value="" disabled' + (current ? '' : ' selected') + '>Choose your hall…</option>' +
+          halls.map(function (h) {
+            var ok = ready(h);
+            return '<option value="' + esc(h.code) + '"' + (ok ? '' : ' disabled') +
+              (current && current.code === h.code ? ' selected' : '') + '>' + esc(h.name) + (ok ? '' : ' (not set up yet)') + '</option>';
+          }).join('') +
+        '</select></div>' +
+        '<div class="addr" id="hall-addr"></div>' +
+        '<button class="go" type="button" id="hall-go">Continue</button>' +
+        (canClose && current ? '<button class="x" type="button" id="hall-picker-close">Cancel</button>' : '') +
+      '</div>' +
+      '<div class="note">Bangladesh University of Engineering and Technology (BUET), Dhaka 1000.<br>You can change your hall later.</div>';
     document.body.appendChild(box);
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('button.h');
-      if (b && !b.disabled) {
-        var code = b.getAttribute('data-code');
-        if (!current || current.code !== code) set(code);
-        location.replace(location.pathname);           // reload without ?hall=
-        return;
-      }
-      if (e.target.id === 'hall-picker-close') box.parentNode.removeChild(box);
+    var sel = document.getElementById('hall-select'), go = document.getElementById('hall-go'), addr = document.getElementById('hall-addr');
+    function update() {
+      var h = find(sel.value);
+      go.disabled = !ready(h);
+      addr.textContent = h ? h.name + ', BUET, Dhaka 1000' : '';
+    }
+    sel.addEventListener('change', update);
+    update();
+    go.addEventListener('click', function () {
+      var h = find(sel.value);
+      if (!ready(h)) return;
+      if (!current || current.code !== h.code) set(h.code);
+      location.replace(location.pathname);              // reload without ?hall=
     });
+    var close = document.getElementById('hall-picker-close');
+    if (close) close.addEventListener('click', function () { box.parentNode.removeChild(box); });
   }
-
   document.addEventListener('DOMContentLoaded', function () {
     fill();
     if (!current) showPicker(false);
