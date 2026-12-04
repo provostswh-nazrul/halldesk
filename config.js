@@ -9,7 +9,7 @@ window.HALLDESK_HALLS = [
   { code: 'TMH',  name: 'Titumir Hall',            api: '' },
   { code: 'AUH',  name: 'Ahsan Ullah Hall',        api: '' },
   { code: 'KNIH', name: 'Kazi Nazrul Islam Hall',  api: '' },
-  { code: 'SWH',  name: 'Suhrawardy Hall',         api: '' },
+  { code: 'SWH',  name: 'Suhrawardy Hall',         api: 'https://script.google.com/macros/s/AKfycby7ySJiSDlgMa5JfCtewaoI55vf9C1mahmyaRsjbk3GjH3tZG2dYVriPEXeEKa1d8Ki/exec' },
   { code: 'SNSH', name: 'Sabekun Nahar Sony Hall', api: '' },
   { code: 'SDH',  name: 'Swadhinata Hall',         api: '' },
   { code: 'SSH',  name: 'Shahid Smrity Hall',      api: '' }
