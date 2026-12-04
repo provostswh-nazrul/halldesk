@@ -4,7 +4,7 @@
 // A hall with an empty api shows as "not set up yet" in the apps.
 // code = the prefix of the hall's Requisition IDs (must match HALLDESK_HALLS_ in HallSetup.gs).
 window.HALLDESK_HALLS = [
-  { code: 'MARH', name: 'Dr. M.A. Rashid Hall',    api: '' },
+  { code: 'MARH', name: 'Dr. M. A. Rashid Hall',   api: '' },
   { code: 'SBH',  name: 'Sher-e-Bangla Hall',      api: '' },
   { code: 'TMH',  name: 'Titumir Hall',            api: '' },
   { code: 'AUH',  name: 'Ahsan Ullah Hall',        api: '' },
