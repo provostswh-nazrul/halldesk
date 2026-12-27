@@ -3,7 +3,10 @@
 // The chosen hall's server address goes to window.SWH_CONFIG.apiUrl, which api.js uses.
 (function () {
   var KEY = 'halldesk_hall';
-  var halls = window.HALLDESK_HALLS || [];
+  // Any number of halls; a line without a code or name is left out, small letters or spaces in a code do no harm.
+  var halls = (window.HALLDESK_HALLS || []).filter(function (h) { return h && h.code && h.name; });
+  halls.forEach(function (h) { h.code = String(h.code).trim().toUpperCase(); h.api = String(h.api || '').trim(); });
+  window.HALLDESK_HALLS = halls;
   function find(code) {
     code = String(code || '').toUpperCase();
     for (var i = 0; i < halls.length; i++) if (halls[i].code === code) return halls[i];
